@@ -1,0 +1,23 @@
+<nav class="grid grid-cols-3 items-center w-full ">
+    <a href="index.html"><img src="/images/favicon.png" alt="WebSagra icon" class="max-w-10 justify-self-start content-center hover:cursor-pointer"></a>
+    <div class="text-white content-center justify-self-center">WebSagra</div>
+    <div class="flex justify-center items-center gap-5 content-center justify-self-end">
+        <div class="hover:text-gray-300 cursor-pointer focus:text-gray-300">
+            <a href="/login/" class="flex gap-2 items-center justify-center">
+                <p class="hidden md:flex">Accedi o Registrati</p>
+                <i data-lucide="circle-user-round"></i>
+            </a>
+        </div>
+        <i data-lucide="menu" class="hover:text-gray-200 cursor-pointer active:text-gray-500"></i>
+    </div>
+    <div id="navbar"
+        class="h-0 w-full fixed z-50 top-0 left-0 bg-black overflow-hidden transition-[height] duration-500 absolute t-10 r-20">
+        <a href="javascript:void(0)" id="closebtn" class="absolute top-4 right-4 text-white text-3xl">&times;</a>
+        <div id="overlay-menu" class="flex flex-col justify-center items-center h-full space-y-10 text-white text-xl">
+            <a href="/about" class="hover:text-gray-600 focus:text-gray-600">About</a>
+            <a href="/services" class="hover:text-gray-600 focus:text-gray-600">Services</a>
+            <a href="/clients" class="hover:text-gray-600 focus:text-gray-600">Clients</a>
+            <a href="/contact" class="hover:text-gray-600 focus:text-gray-600">Contact</a>
+        </div>
+    </div>
+</nav>

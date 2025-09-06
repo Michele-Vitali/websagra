@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="description" content="Scopri sagre ed eventi vicino a te. Informazioni, valutazioni e commenti aggiornati.">
+    <link rel="icon" type="image/svg+xml" href="/public/images/favicon.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sagre e eventi | WebSagra - Informazioni e commenti</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preload" href="src/style.css" as="style">
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body class="flex flex-col justify-center scrollbar-hidden">
+    <header class="px-4 text-white bg-black" id="navbar-container"></header>
+    <main class="">
+      <section class="bg-[url(/images/main_bg.jpeg)] relative h-screen bg-cover bg-center opacity-">
+        <span class="sr-only">Immagine hero con sagre ed eventi</span>
+        <div class="absolute inset-0 bg-black opacity-70"></div>
+        <div class="relative z-10 flex flex-col justify-center items-center h-full text-center px-4">
+          <h1 class="text-center text-white text-6xl">Sagre, eventi e molto altro!</h1>
+          <p class="py-3 text-center text-white max-w-100">Un unico sito dove puoi trovare tutte le informazioni, valutazioni e commenti su sagre ed eventi vicino a te!</p>
+          <a class="py-1 text-center text-white text-xs underline" href="./questo_mese.html">Scopri gli eventi di questo mese!</a>
+          <div class="w-full max-w-lg mx-auto mt-5">
+            <form action="./search" method="GET" class="flex" autocomplete="off">
+              <input type="text" name="query" placeholder="Cerca sagre ed eventi..." class="w-full p-3 rounded-l-md border border-gray-300 focus:outline-none text-white">
+              <button type="submit" class="bg-gray-500 text-white p-3 rounded-r-md hover:bg-gray-400 hover:cursor-pointer">Cerca</button> 
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-black text-white pb-5 grid grid-cols-3 gap-4 pt-3" id="footer-container"></footer>
+    <script type="module" src="/src/js/load.js"></script>
+  </body>
+</html>
