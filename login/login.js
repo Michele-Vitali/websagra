@@ -47,4 +47,41 @@ window.addEventListener("load", () => {
 
     });
 
+    const login_form = document.getElementById("login-form");
+    login_form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+        const formData = new FormData(login_form);
+        const res = await fetch("/php/account/login.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+        if(data.success){
+            console.log("Login riuscito! User: ", data.user);
+        } else{
+            console.error("Errore nel login: ", data.message)
+        }
+    });
+
+    const reg_form = document.getElementById("registration-form");
+    reg_form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+        const formData  =new FormData(reg_form);
+        const res = await fetch("/php/account/registration.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+        if(data.success){
+            console.log("Login riuscito! User: ", data.user);
+        } else{
+            console.error("Errore nel login: ", data.message)
+        }
+
+    });
+
 });
