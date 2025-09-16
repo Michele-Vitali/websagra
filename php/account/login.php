@@ -2,7 +2,7 @@
 
     session_start();
     header('Access-Control-Allow-Origin: *');
-    require __DIR__ . '../db/connection.php';
+    require __DIR__ . '/../db/connection.php';
 
     $response = [
         'success' => false,
@@ -15,7 +15,7 @@
 
     if($email && $pwd){
 
-        $stmt = $conn->prepare("SELECT email, password, username FROM Users WHERE email = :email");
+        $stmt = $conn->prepare("SELECT email, password_hash, username FROM Users WHERE email = :email");
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetchAll();
 
@@ -25,7 +25,7 @@
             $response['message'] = "Error: No user was found with that email!";
         } else{
             $user = $user[0];
-            if(password_verify($pwd, $user['password'])){
+            if(password_verify($pwd, $user['password_hash'])){
                 $_SESSION['username'] = $user['username'];
                 $response['success'] = true;
                 $response['message'] = "Login successfull!";

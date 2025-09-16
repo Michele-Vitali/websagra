@@ -1,6 +1,6 @@
 <?php
 
-    $env_file = __DIR__ . '/.env';
+    $env_file = __DIR__ . '/cred.env';
 
     if(!file_exists($env_file)){
         die("ERROR: File .env is missing!");
@@ -14,9 +14,8 @@
 
     try{
 
-        $conn = new PDO("mysql:host={$env['DB_HOST']}");
-        $conn->setAtttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        echo "Connected succsefully!";
+        $conn = new PDO("mysql:host={$env['DB_HOST']};dbname={$env['DB_NAME']}", $env['DB_USER'], $env['DB_PASS']);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     } catch(PDOException $e){
 

@@ -2,11 +2,11 @@
 
     session_start();
     header('Access-Control-Allow-Origin: *');
-    require __DIR__ . '../db/connection.php';
+    require __DIR__ . '/../db/connection.php';
 
     $response = [
         'success' => false,
-        'message' => "registration unsuccesfull",
+        'message' => "Registration unsuccesfull",
     ];
 
     $email = $_POST['email'] ?? null;
@@ -18,8 +18,8 @@
         $hash_pwd = password_hash($pwd, PASSWORD_DEFAULT);
         try{
 
-            $stmt = $conn->prepare("INSERT INTO Users (email, password, username) VALUES (:email, :password, :username)");
-            $stmt->execute([':email' => $email, ':password' => $hash_pwd, ':username' => $username]);
+            $stmt = $conn->prepare("INSERT INTO Users (email, password_hash, username) VALUES (:email, :password_hash, :username)");
+            $stmt->execute([':email' => $email, ':password_hash' => $hash_pwd, ':username' => $username]);
 
             $response['success'] = true;
             $response['message'] = 'Registration was successfull!';

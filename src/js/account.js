@@ -28,7 +28,7 @@ window.addEventListener("load", () => {
 
     pwd_reg.addEventListener("input", (e) => {
 
-        if(!shown && e.target.value.length > 0){
+        if (!shown && e.target.value.length > 0) {
             shown = true;
             document.getElementById("reqBox").classList.remove('opacity-0', '-translate-y-2', 'h-0');
         }
@@ -58,10 +58,12 @@ window.addEventListener("load", () => {
         });
 
         const data = await res.json();
-        if(data.success){
+        if (data.success) {
             console.log("Login riuscito! User: ", data.user);
-        } else{
-            console.error("Errore nel login: ", data.message)
+            showAlert(data.message, "success")
+        } else {
+            console.error("Errore nel login: ", data.message);
+            showAlert(data.message);
         }
     });
 
@@ -69,19 +71,60 @@ window.addEventListener("load", () => {
     reg_form.addEventListener("submit", async (e) => {
 
         e.preventDefault();
-        const formData  =new FormData(reg_form);
-        const res = await fetch("/php/account/registration.php", {
+        const formData = new FormData(reg_form);
+        const res = await fetch("/php/account/register.php", {
             method: "POST",
             body: formData
         });
 
         const data = await res.json();
-        if(data.success){
-            console.log("Login riuscito! User: ", data.user);
-        } else{
-            console.error("Errore nel login: ", data.message)
+        if (data.success) {
+            console.log("Regitrazione riuscita! User: ", data.user);
+            showAlert(data.message, "success");
+        } else {
+            console.error("Errore nella registrazione: ", data.message)
+            showAlert(data.message, "error");
         }
 
     });
+
+    function showAlert(message, type = "error", duration = 6000) {
+        const container = document.getElementById("alert-container");
+        container.innerHTML = "";
+
+        const alertBox = document.createElement("div");
+        alertBox.className = `
+        relative overflow-hidden rounded-lg shadow-lg border
+        ${type === "error"
+                ? "bg-red-100 border-red-400 text-red-700"
+                : "bg-green-100 border-green-400 text-green-700"}
+        px-4 py-3
+    `;
+        alertBox.innerHTML = `
+        <div class="flex items-center justify-between">
+            <span>${message}</span>
+            <button class="font-bold text-lg leading-none hover:cursor-pointer">&times;</button>
+        </div>
+        <div class="absolute bottom-0 left-0 h-1 bg-current progress-bar"></div>
+    `;
+
+        container.appendChild(alertBox);
+
+        const bar = alertBox.querySelector(".progress-bar");
+        bar.style.width = "100%";
+        bar.style.transition = `width ${duration}ms linear`;
+        requestAnimationFrame(() => {
+            bar.style.width = "0%";
+        });
+
+        alertBox.querySelector("button").addEventListener("click", () => {
+            alertBox.remove();
+        });
+
+        setTimeout(() => {
+            alertBox.remove();
+        }, duration);
+    }
+
 
 });
